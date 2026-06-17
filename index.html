@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사다리타기</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🪜 사다리타기</h1>
+      <p class="subtitle">참가자와 결과를 입력하고 사다리를 만들어 보세요</p>
+    </header>
+
+    <main class="main">
+      <section class="panel setup-panel">
+        <div class="input-group">
+          <label for="participants">참가자 (한 줄에 한 명)</label>
+          <textarea id="participants" rows="5" placeholder="홍길동&#10;김철수&#10;이영희&#10;박민수"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="results">결과 (한 줄에 하나)</label>
+          <textarea id="results" rows="5" placeholder="당첨&#10;꽝&#10;당첨&#10;꽝"></textarea>
+        </div>
+        <div class="actions">
+          <button id="generateBtn" class="btn btn-primary">사다리 만들기</button>
+          <button id="resetBtn" class="btn btn-secondary" disabled>초기화</button>
+        </div>
+        <p id="errorMsg" class="error-msg" hidden></p>
+      </section>
+
+      <section class="panel ladder-panel" id="ladderPanel" hidden>
+        <div class="ladder-header">
+          <h2>사다리</h2>
+          <p class="hint">참가자 이름을 클릭하면 결과까지 경로가 표시됩니다</p>
+        </div>
+        <div class="ladder-wrapper">
+          <div id="participantLabels" class="labels labels-top"></div>
+          <div class="svg-container">
+            <svg id="ladderSvg" aria-label="사다리"></svg>
+          </div>
+          <div id="resultLabels" class="labels labels-bottom"></div>
+        </div>
+        <div id="resultBanner" class="result-banner" hidden>
+          <span id="resultText"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>참가자 수와 결과 수가 같아야 합니다</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
